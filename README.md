@@ -53,7 +53,8 @@ Edit the `DEFAULT` constant in `append-prompt.ts` to change it.
   the model.
 - Current text lives in memory and mirrors to
   `~/.local/state/opencode/append-prompt.txt`, so your choice survives
-  `/restart`. An empty file means explicitly off.
+  `/restart`. An empty file means explicitly off. A stored file wins over
+  the built-in default at startup; `/append on` restores it.
 - The state file is kept outside the watched config and plugins trees on
   purpose: writes there would re-trigger plugin re-activation on every toggle.
 - Cost: the default string is roughly 5 tokens per prompt. History is resent
