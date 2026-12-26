@@ -44,7 +44,7 @@ there would re-trigger plugin loading on every toggle.
 | --- | --- |
 | `/append <text>` | Appends `<text>` to every prompt |
 | `/append on` | Restores the built-in default text |
-| `/append off` | Disables appending |
+| `/append off` | Disables appending (empties the state file) |
 
 The built-in default is:
 
