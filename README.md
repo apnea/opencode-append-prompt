@@ -28,9 +28,13 @@ curl -o ~/.config/opencode/plugins/append-prompt.ts \
 OpenCode watches that directory and hot-loads the file. If `/append` does not
 appear immediately, run `/reload`.
 
-A state file left over from a previous install
-(`~/.local/state/opencode/append-prompt.txt`) wins over the built-in default
-at startup; `/append on` restores the default.
+Installing also decides where your `/append` choice lives: the plugin keeps
+it in memory and mirrors it to `~/.local/state/opencode/append-prompt.txt`,
+written on the first `/append`, so the choice survives `/restart`. The file
+is deliberately outside the watched config and plugins trees: writes there
+would re-trigger plugin re-activation on every toggle. At startup the stored
+file wins over the built-in default; an empty file means explicitly off; no
+file at all means the default applies.
 
 ## Usage
 
@@ -55,11 +59,6 @@ Edit the `DEFAULT` constant in `append-prompt.ts` to change it.
   need narrower scope.
 - The command consumes the line you type after `/append`; nothing is sent to
   the model.
-- Current text lives in memory and mirrors to
-  `~/.local/state/opencode/append-prompt.txt`, so your choice survives
-  `/restart`. An empty file means explicitly off.
-- The state file is kept outside the watched config and plugins trees on
-  purpose: writes there would re-trigger plugin re-activation on every toggle.
 - Cost: the default string is roughly 5 tokens per prompt. History is resent
   every turn, so a session reaching N prompts carries about N×5 extra tokens
   of context.
