@@ -12,7 +12,7 @@ import path from "node:path"
 
 const STATE_DIR = path.join(homedir(), ".local/state/opencode")
 const STATE = path.join(STATE_DIR, "append-prompt.txt")
-const DEFAULT = "\n\nAnswer terse and without colorful / jargon metaphors."
+const DEFAULT = "\n\nTerse, plain, literal answers."
 
 const state = { text: DEFAULT }
 

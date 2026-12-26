@@ -7,6 +7,14 @@ command sets, clears, or restores the text without leaving the session.
 Works with the OpenCode v2 Promise plugin API (`session.prompt` hook plus a
 command registered via `ctx.command.transform`). Tested on OpenCode v2.4.x.
 
+## Why
+
+Per-prompt instructions steer answer style more reliably than settings the
+model must recall from a system prompt many turns back, and retyping one on
+every prompt is tedious. This plugin appends the instruction for you. The
+default is a style nudge ("Terse, plain, literal answers."); any text works
+via `/append`.
+
 ## Install
 
 Copy the plugin into your user plugins directory so it loads for every project:
@@ -31,7 +39,7 @@ appear immediately, run `/reload`.
 The built-in default is:
 
 ```text
-Answer terse and without colorful / jargon metaphors.
+Terse, plain, literal answers.
 ```
 
 Edit the `DEFAULT` constant in `append-prompt.ts` to change it.
@@ -48,9 +56,9 @@ Edit the `DEFAULT` constant in `append-prompt.ts` to change it.
   `/restart`. An empty file means explicitly off.
 - The state file is kept outside the watched config and plugins trees on
   purpose: writes there would re-trigger plugin re-activation on every toggle.
-- Cost: the string is roughly 10 tokens per prompt. History is resent every
-  turn, so a session reaching N prompts carries about N×10 extra tokens of
-  context.
+- Cost: the default string is roughly 5 tokens per prompt. History is resent
+  every turn, so a session reaching N prompts carries about N×5 extra tokens
+  of context.
 
 ## License
 
