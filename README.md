@@ -28,13 +28,15 @@ curl -o ~/.config/opencode/plugins/append-prompt.ts \
 OpenCode watches that directory and hot-loads the file. If `/append` does not
 appear immediately, run `/reload`.
 
-Installing also decides where your `/append` choice lives: the plugin keeps
-it in memory and mirrors it to `~/.local/state/opencode/append-prompt.txt`,
-written on the first `/append`, so the choice survives `/restart`. The file
-is deliberately outside the watched config and plugins trees: writes there
-would re-trigger plugin re-activation on every toggle. At startup the stored
-file wins over the built-in default; an empty file means explicitly off; no
-file at all means the default applies.
+Your `/append` choice mirrors to `~/.local/state/opencode/append-prompt.txt`
+on first use and survives `/restart`. Startup precedence:
+
+- Stored file wins over the built-in default.
+- Empty file: off.
+- No file: default applies.
+
+The file sits outside the watched config and plugins trees, since writes
+there would re-trigger plugin loading on every toggle.
 
 ## Usage
 
