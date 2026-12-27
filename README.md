@@ -12,8 +12,8 @@ command registered via `ctx.command.transform`). Tested on OpenCode v2.4.x.
 Per-prompt instructions steer answer style more reliably than settings the
 model must recall from a system prompt many turns back, and retyping one on
 every prompt is tedious. This plugin appends the instruction for you. The
-default is a style nudge ("Terse, plain, literal answers."); any text works
-via `/append`.
+default is a style nudge ("Terse, plain, literal answers."); almost any text
+works via `/append`.
 
 ## Install
 
