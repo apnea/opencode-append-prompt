@@ -17,7 +17,7 @@ works via `/append`.
 
 ## Install
 
-Copy the plugin into your user plugins directory so it loads for every project:
+User-level, loads in every project:
 
 ```sh
 mkdir -p ~/.config/opencode/plugins
@@ -25,8 +25,17 @@ curl -o ~/.config/opencode/plugins/append-prompt.ts \
   https://raw.githubusercontent.com/apnea/opencode-append-prompt/main/append-prompt.ts
 ```
 
-OpenCode watches that directory and hot-loads the file. If `/append` does not
-appear immediately, run `/reload`.
+Per-repo, loads only in that repo:
+
+```sh
+mkdir -p .opencode/plugins
+curl -o .opencode/plugins/append-prompt.ts \
+  https://raw.githubusercontent.com/apnea/opencode-append-prompt/main/append-prompt.ts
+```
+
+OpenCode watches both directories and hot-loads the file. If `/append` does
+not appear immediately, run `/reload`. Install it in one place only: two
+loaded copies each append their text.
 
 Your `/append` choice mirrors to `~/.local/state/opencode/append-prompt.txt`
 on first use and survives `/restart`. Startup precedence:
