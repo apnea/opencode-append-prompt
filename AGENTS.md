@@ -11,3 +11,7 @@ Default vocabulary: one label per canonical triage role (`needs-triage`, `needs-
 ### Domain docs
 
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Standards
+
+Docs-match-code rules for the review agent: `CODING_STANDARDS.md`.
